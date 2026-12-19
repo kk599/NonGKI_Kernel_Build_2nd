@@ -65,6 +65,26 @@ runs:
             export PATH="$GITHUB_WORKSPACE/clang-custom/bin:$PATH"
           fi
 
+        
+          DTC_ARGS=()
+
+          if [[ "${AOSP_DTC:-}" == "true" ]]; then
+
+            export DTC="$GITHUB_WORKSPACE/aosp-dtc/dtc"
+
+            if [[ ! -x "$DTC" ]]; then
+              echo "::error::AOSP DTC not found: $DTC"
+              exit 1
+            fi
+
+            echo "================================"
+            echo "= Using AOSP Device Tree Compiler"
+            echo "================================"
+            echo "DTC path: $DTC"
+            "$DTC" --version
+            DTC_ARGS+=("DTC=$DTC")
+          fi
+
           if [[ "$build_clang" == "true" ]]; then
             echo "========================"
             echo "=Read Defconfig (Clang)="
@@ -149,7 +169,7 @@ runs:
               make O=out ARCH="$KERNEL_ARCH" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} headers
             fi
             # shellcheck disable=SC2086
-            make -j"$(nproc --all)" CC="ccache clang" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} O=out ARCH="$KERNEL_ARCH" 2>&1 | tee error.log
+            make -j"$(nproc --all)" CC="ccache clang" "${DTC_ARGS[@]}" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} O=out ARCH="$KERNEL_ARCH" 2>&1 | tee error.log
           else
             echo "===================="
             echo "=Execute GCC Build ="
@@ -158,7 +178,7 @@ runs:
               make -j"$(nproc --all)" O=out ARCH="$KERNEL_ARCH" security/selinux/
               echo "[+] Pre-built SELinux done."
             fi
-            make -j"$(nproc --all)" O=out ARCH="$KERNEL_ARCH" 2>&1 | tee error.log
+            make -j"$(nproc --all)" "${DTC_ARGS[@]}" O=out ARCH="$KERNEL_ARCH" 2>&1 | tee error.log
           fi
         }
 
