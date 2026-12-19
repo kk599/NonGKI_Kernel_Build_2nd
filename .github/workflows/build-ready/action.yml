@@ -144,27 +144,27 @@ runs:
                 echo "::error::xxksu doesn't support SUSFS!"
                 exit 1
               fi
-              AUTHOR="RexxSU"; REPO="KernelSU"; ORIGIN_BRANCH="rebase"; KSU_BRANCH="rebase"; FOLDER="KernelSU"
+              AUTHOR="RexxSU"; REPO="KernelSU"; ORIGIN_BRANCH="rebase"; KSU_BRANCH="${KERNELSU_BRANCH:-rebase}"; FOLDER="KernelSU"
               ;;
             rsuntk)
               if [[ "${SUSFS_ENABLE:-}" == "true" ]]; then
                 echo "::error::rsuntk doesn't support SUSFS!"
                 exit 1
               fi
-              AUTHOR="rsuntk"; REPO="KernelSU"; ORIGIN_BRANCH="master"; KSU_BRANCH="master"; FOLDER="KernelSU"
+              AUTHOR="rsuntk"; REPO="KernelSU"; ORIGIN_BRANCH="master"; KSU_BRANCH="${KERNELSU_BRANCH:-master}"; FOLDER="KernelSU"
               ;;
             sukisu)
-              AUTHOR="SukiSU-Nova"; REPO="SukiSU-Nova"; ORIGIN_BRANCH="main"; KSU_BRANCH="builtin"; FOLDER="KernelSU"
+              AUTHOR="SukiSU-Nova"; REPO="SukiSU-Nova"; ORIGIN_BRANCH="main"; KSU_BRANCH="${KERNELSU_BRANCH:-builtin}"; FOLDER="KernelSU"
               ;;
             next)
               if [[ "${SUSFS_ENABLE:-}" == "true" ]]; then
                 echo "::error::next doesn't support SUSFS!"
                 exit 1
               fi
-              AUTHOR="KernelSU-Next"; REPO="KernelSU-Next"; ORIGIN_BRANCH="legacy"; KSU_BRANCH="legacy"; FOLDER="KernelSU-Next"
+              AUTHOR="KernelSU-Next"; REPO="KernelSU-Next"; ORIGIN_BRANCH="legacy"; KSU_BRANCH="${KERNELSU_BRANCH:-legacy}"; FOLDER="KernelSU-Next"
               ;;
             bakasu)
-              AUTHOR="Baka-SU"; REPO="BakaSU"; ORIGIN_BRANCH="main"; KSU_BRANCH="main"; FOLDER="KernelSU"
+              AUTHOR="Baka-SU"; REPO="BakaSU"; ORIGIN_BRANCH="main"; KSU_BRANCH="${KERNELSU_BRANCH:-main}"; FOLDER="KernelSU"
               ;;
             *)
               echo "::error::Invalid KERNELSU_AUTO_FORK: '$KERNELSU_AUTO_FORK'."
