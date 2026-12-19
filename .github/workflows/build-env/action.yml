@@ -236,6 +236,32 @@ runs:
             ;;
         esac
 
+    - name: Setup AOSP DTC
+      if: env.AOSP_DTC == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        mkdir -p "$GITHUB_WORKSPACE/aosp-dtc"
+
+        echo "[+] Downloading AOSP DTC source..."
+
+        git clone --depth=1 \
+          https://android.googlesource.com/platform/external/dtc \
+          "$GITHUB_WORKSPACE/aosp-dtc"
+
+        echo "[+] Building AOSP DTC..."
+
+        make -C "$GITHUB_WORKSPACE/aosp-dtc" -j"$(nproc)"
+
+        if [[ ! -x "$GITHUB_WORKSPACE/aosp-dtc/dtc" ]]; then
+          echo "::error::AOSP DTC build failed."
+          exit 1
+        fi
+
+        echo "[+] AOSP DTC version:"
+        "$GITHUB_WORKSPACE/aosp-dtc/dtc" --version
+
     - name: Install GNU GCC
       if: env.GCC_GNU == 'true'
       shell: bash
