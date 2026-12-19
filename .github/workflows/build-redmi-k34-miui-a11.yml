@@ -3,6 +3,12 @@ name: Build Xiaomi Redmi k30_4g (MIUI 12.5 A11)
 on:
   workflow_call:
   workflow_dispatch:
+    inputs:
+      KERNELSU_BRANCH:
+        description: "KernelSU branch (留空使用默认值)"
+        required: false
+        default: ""
+        type: string
 
 env:
   # Device env
@@ -32,7 +38,7 @@ env:
   AOSP_DTC: true
 
   KERNELSU_SOURCE : ""
-  KERNELSU_BRANCH : ""
+  KERNELSU_BRANCH : ${{ inputs.KERNELSU_BRANCH || '' }}
 
   KERNELSU_AUTO_GET : "true"
   KERNELSU_AUTO_FORK : "bakasu" # xxksu, rsuntk , next, bakasu and sukisu
