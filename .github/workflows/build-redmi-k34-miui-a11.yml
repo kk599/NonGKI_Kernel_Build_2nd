@@ -22,7 +22,7 @@ env:
   KERNEL_BRANCH : "phoenix-r-oss"
 
   CLANG_SOURCE : "https://github.com/ZyCromerZ/SDClang.git"
-  CLANG_BRANCH : "12"
+  CLANG_BRANCH : "14.0.3"
 
   GCC_GNU : false
   GCC_64_SOURCE : ""
