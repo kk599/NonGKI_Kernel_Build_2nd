@@ -21,8 +21,8 @@ env:
   KERNEL_SOURCE : "https://github.com/kk599/android_kernel_xiaomi_sm6150.git"
   KERNEL_BRANCH : "phoenix-r-oss"
 
-  CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12L-release/clang-r416183b.tar.gz"
-  CLANG_BRANCH : ""
+  CLANG_SOURCE : "https://github.com/ZyCromerZ/SDClang.git"
+  CLANG_BRANCH : "12"
 
   GCC_GNU : false
   GCC_64_SOURCE : ""
